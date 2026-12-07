@@ -1,0 +1,13 @@
+{
+  "name": "testinprod",
+  "version": "0.1.0",
+  "description": "Find test code linked into Go production binaries: the testing package, httptest, testify, gomock, Testcontainers, mocks and test helpers imported from non-test files. Prints the import chain and the file to change, and checks compiled binaries too.",
+  "author": {
+    "name": "Giulliano Macedo",
+    "url": "https://github.com/GillMacedo"
+  },
+  "homepage": "https://github.com/GillMacedo/testinprod",
+  "repository": "https://github.com/GillMacedo/testinprod",
+  "license": "MIT",
+  "keywords": ["go", "golang", "testing", "testify", "gomock", "testcontainers", "binary-size", "startup-time", "dependencies", "ci"]
+}

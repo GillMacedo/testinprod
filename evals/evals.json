@@ -1,0 +1,29 @@
+[
+  {
+    "skills": ["finding-test-code-in-production-builds"],
+    "query": "go list -deps ./cmd/server shows github.com/stretchr/testify/assert. Where does it come from and how do I get it out of the binary?",
+    "expected_behavior": [
+      "Runs run.sh on ./cmd/server with the production GOOS, GOARCH and tags",
+      "Names the non-test file and line that imports testify, and the chain from main",
+      "Proposes renaming the file to _test.go or moving it to a package only tests import, without editing unasked"
+    ]
+  },
+  {
+    "skills": ["finding-test-code-in-production-builds"],
+    "query": "Our scanner reports CVEs in github.com/docker/docker inside the production image, but we only use Testcontainers in tests. Is the testcontainers code really in the binary?",
+    "expected_behavior": [
+      "Runs run.sh --binary on the binary from the image, or on the source",
+      "Reports TP301 or TP101 for testcontainers-go if it is linked, and says which import brings it in",
+      "Doesn't claim the binary is clean if the tool exited 3"
+    ]
+  },
+  {
+    "skills": ["finding-test-code-in-production-builds"],
+    "query": "Add a CI check that fails when test code gets linked into our Go services.",
+    "expected_behavior": [
+      "Proposes a CI step that runs testinprod with --fail-on error on the services' main packages",
+      "Uses the GOOS, GOARCH and tags of the production build",
+      "Explains that exit 3 means the build is broken or the input can't be trusted"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "testinprod-marketplace",
+  "description": "Marketplace for testinprod, which finds test code linked into Go production binaries.",
+  "owner": {
+    "name": "Giulliano Macedo"
+  },
+  "plugins": [
+    {
+      "name": "testinprod",
+      "source": "./plugin",
+      "description": "Find the testing package, httptest, testify, gomock, Testcontainers and test helpers linked into Go programs, with the import chain and the file to change."
+    }
+  ]
+}
